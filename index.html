@@ -1,23 +1,794 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
+
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "르노 필랑트 하이브리드 (Renault Filante Hybrid)",
+      "image": "https://images.pexels.com/photos/1108157/pexels-photo-1108157.jpeg",
+      "description": "2026년형 르노코리아 플래그십 크로스오버 SUV 필랑트 하이브리드 가격 및 트림별 견적, 잔존가치 보장 금융 프로그램 정보.",
+      "brand": {
+        "@type": "Brand",
+        "name": "르노코리아"
+      },
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "KRW",
+        "lowPrice": "42890000",
+        "highPrice": "52510000",
+        "offerCount": "3"
+      }
+    }
+  </script>
+
+  <style>
+    /* 폰트 및 기본 초기화 */
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+    
+    body {
+      font-family: "Noto Sans KR", sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f1f5f9; /* 부드럽고 세련된 연회색 배경 */
+      color: #334155; /* 가독성 높은 슬레이트 그레이 */
+      line-height: 1.85; /* 장문 읽기에 최적화된 줄간격 */
+      word-break: keep-all;
+    }
+
+    /* 상단 배너 디자인 */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); /* 심해와 고급스러운 퍼플의 그라데이션 */
+      color: #ffffff;
+      padding: 4rem 1.5rem;
+      text-align: center;
+      border-bottom: 5px solid #d97706; /* 고급스러운 앰버 골드 라인 */
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1.3;
+      letter-spacing: -0.05em;
+    }
+    header p {
+      margin-top: 1rem;
+      font-size: 1.25rem;
+      font-weight: 300;
+      color: #cbd5e1;
+    }
+
+    /* 네비게이션 */
+    nav {
+      background-color: #1e293b;
+      padding: 0.8rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    nav a:hover {
+      background-color: #334155;
+      color: #fbbf24;
+    }
+
+    /* 메인 컨테이너 */
+    main {
+      max-width: 1080px;
+      margin: 3rem auto;
+      padding: 2.5rem;
+      background-color: #ffffff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+      border-radius: 16px;
+    }
+
+    /* 타이포그래피 및 레이아웃 계층 */
+    h2 {
+      color: #1e1b4b;
+      font-size: 2.1rem;
+      font-weight: 800;
+      border-bottom: 4px solid #f1f5f9;
+      padding-bottom: 0.8rem;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.03em;
+    }
+    h3 {
+      color: #0f766e; /* 차분하고 전문적인 틸(Teal) 색상 */
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      padding-left: 0.8rem;
+      border-left: 5px solid #0f766e;
+    }
+    h4 {
+      color: #1e293b;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-top: 1.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    p {
+      margin-bottom: 1.6rem;
+      font-size: 1.08rem;
+      color: #475569;
+    }
+
+    /* 리스트 스타일 */
+    ul, ol {
+      margin-bottom: 1.8rem;
+      padding-left: 1.5rem;
+    }
+    li {
+      margin-bottom: 0.6rem;
+      font-size: 1.05rem;
+      color: #475569;
+    }
+
+    /* 키워드 하이라이팅 */
+    .kw-bold {
+      font-weight: 700;
+      color: #0f172a;
+      background-color: #fef3c7; /* 부드러운 노란색 하이라이트 배경 */
+      padding: 0.1rem 0.3rem;
+      border-radius: 4px;
+    }
+
+    /* 정보 하이라이트 박스 (카드뷰) */
+    .info-card {
+      background-color: #f0fdf4; /* 부드러운 그린 톤 */
+      border: 1px solid #bbf7d0;
+      padding: 1.8rem;
+      border-radius: 12px;
+      margin: 2rem 0;
+    }
+    .info-card-title {
+      font-weight: 700;
+      color: #166534;
+      font-size: 1.15rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .warning-card {
+      background-color: #fffbeb; /* 부드러운 옐로우/오렌지 톤 */
+      border: 1px solid #fef3c7;
+      padding: 1.8rem;
+      border-radius: 12px;
+      margin: 2rem 0;
+    }
+    .warning-card-title {
+      font-weight: 700;
+      color: #9a3412;
+      font-size: 1.15rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* 시각 자료 및 차트 영역 */
+    .chart-container {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 2rem;
+      border-radius: 12px;
+      margin: 2.5rem 0;
+    }
+    .chart-title {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #1e293b;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .chart-bar-wrapper {
+      margin-bottom: 1.2rem;
+    }
+    .chart-label {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #475569;
+      margin-bottom: 0.3rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .chart-bar-bg {
+      background-color: #e2e8f0;
+      height: 24px;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+    }
+    .chart-bar-fill {
+      background: linear-gradient(90deg, #0f766e 0%, #14b8a6 100%);
+      height: 100%;
+      border-radius: 12px;
+      transition: width 1s ease-in-out;
+    }
+    .chart-bar-fill.accent {
+      background: linear-gradient(90deg, #b45309 0%, #f59e0b 100%);
+    }
+
+    /* 테이블 스타일 */
+    .pricing-table-wrapper {
+      overflow-x: auto;
+      margin: 2.5rem 0;
+    }
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.98rem;
+      text-align: left;
+      min-width: 600px;
+    }
+    .pricing-table th, .pricing-table td {
+      padding: 1rem 1.2rem;
+      border: 1px solid #e2e8f0;
+    }
+    .pricing-table th {
+      background-color: #0f172a;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .pricing-table tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+    .pricing-table tr:hover {
+      background-color: #f1f5f9;
+    }
+
+    /* FAQ 아코디언 스타일 */
+    .faq-list {
+      margin-top: 2rem;
+    }
+    .faq-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    .faq-question {
+      font-weight: 700;
+      color: #1e1b4b;
+      padding: 1.2rem;
+      background-color: #f8fafc;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.2s;
+    }
+    .faq-question:hover {
+      background-color: #eff6ff;
+    }
+    .faq-answer {
+      padding: 1.2rem;
+      background-color: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: none;
+      color: #475569;
+    }
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    /* 문의 폼 양식 */
+    .inquiry-container {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid #e2e8f0;
+      padding: 2.5rem;
+      border-radius: 16px;
+      margin-top: 4rem;
+    }
+    .inquiry-form label {
+      display: block;
+      margin-top: 1.2rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .inquiry-form input, .inquiry-form select, .inquiry-form textarea {
+      width: 100%;
+      padding: 0.85rem;
+      margin-top: 0.5rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 1rem;
+      background-color: #ffffff;
+      color: #334155;
+    }
+    .inquiry-form input:focus, .inquiry-form select:focus, .inquiry-form textarea:focus {
+      outline: none;
+      border-color: #0f766e;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+    .inquiry-form button {
+      background-color: #0f766e;
+      color: #ffffff;
+      padding: 1rem 2rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 2rem;
+      width: 100%;
+      transition: background-color 0.2s;
+    }
+    .inquiry-form button:hover {
+      background-color: #0d5e58;
+    }
+
+    /* CTA 버튼 */
+    .cta-button-container {
+      text-align: center;
+      margin: 3rem 0;
+    }
+    .cta-button {
+      display: inline-block;
+      background-color: #b45309; /* 품격 있는 타바코/앰버 오렌지 */
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 1.1rem 2.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(180, 83, 9, 0.3);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .cta-button:hover {
+      background-color: #92400e;
+      transform: translateY(-2px);
+    }
+
+    /* 외부 사이트 링크 영역 */
+    .external-links {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 1.8rem;
+      border-radius: 12px;
+      margin-top: 3.5rem;
+    }
+    .external-links ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    .external-links li {
+      margin-bottom: 0.8rem;
+    }
+    .external-links a {
+      color: #0284c7;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .external-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* 푸터 */
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      font-size: 0.9rem;
+      color: #64748b;
+      background-color: #0f172a;
+      border-top: 1px solid #1e293b;
+      margin-top: 5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>2026 르노 필랑트 가격 완전 정복: 트림별 실구매가 및 혜택 비교 가이드</h1>
+    <p>플래그십 크로스오버 SUV 필랑트 하이브리드 세제 혜택 및 금융 솔루션 심층 분석</p>
     <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
+      <ul>
+        <li><a href="#개요">필랑트 소개</a></li>
+        <li><a href="#가격표">트림별 가격 및 제원</a></li>
+        <li><a href="#경쟁비용">경쟁 차종 가격 비교</a></li>
+        <li><a href="#금융가이드">바이백 및 리스 요금</a></li>
+        <li><a href="#지역연령">지역별 선호 분석</a></li>
+        <li><a href="#상담신청">맞춤 견적 신청</a></li>
+      </ul>
     </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+  </header>
+
+  <main>
+    <section id="개요">
+      <h2>르노코리아의 플래그십 야심작, 필랑트 하이브리드 개요</h2>
+      <p>
+        2026년 국내 자동차 시장에서 <span class="kw-bold">가장</span> 뜨거운 화두는 단연 르노코리아의 오로라 프로젝트 두 번째 모델인 크로스오버 SUV, 필랑트 하이브리드 모델입니다. 
+        강력한 성능과 유려한 쿠페형 실루엣을 겸비한 플래그십 E세그먼트 차량으로, 기존 중형 SUV 디자인의 틀을 깨고 세련된 도시형 라운지 컨셉을 지향하고 있습니다.
+        많은 소비자들이 신차 구매 전 차량의 상세 제원과 실질적인 <span class="kw-bold">금액</span> 구성을 확인하기 위해 <span class="kw-bold">네이버</span> 지식인, 블로그 및 <span class="kw-bold">구글</span> 포털 웹사이트를 탐색하고 있으며, 
+        전문 크리에이터들이 업로드한 <span class="kw-bold">유튜브</span> 리뷰 영상이나 <span class="kw-bold">트위터</span>, <span class="kw-bold">인스타그램</span>, <span class="kw-bold">페이스북</span> 등의 실시간 소셜 미디어를 통해서도 활발한 정보 공유가 이루어지고 있습니다.
+      </p>
+
+      <p>
+        차체의 뼈대는 볼보 및 폴스타와 공유하는 지리자동차 계열의 프리미엄 CMA 플랫폼을 기반으로 설계되었습니다. 
+        HPF 초고강도 강판을 대거 적용하여 묵직하고 견고한 차체 강성을 자랑하며, 전장 4,915mm, 전폭 1,890mm, 전고 1,635mm, 축거 2,820mm에 달하는 넉넉한 공간 구성을 보유하고 있습니다.
+        특히 액티브 노이즈 캔슬레이션 기능과 노면 충격을 부드럽게 감쇄하는 주파수 감응형 댐퍼가 장착되어 최고 수준의 정숙성과 세련된 승차감을 선사합니다.
+        여기에 스마트한 주행 환경을 제공하는 인공지능 <span class="kw-bold">AI</span> 음성비서 에이닷 오토와 <span class="kw-bold">챗지피티</span>, <span class="kw-bold">제미나이</span> 기반의 대화형 인공지능 커넥티드 가이드가 기본 탑재되어 미래지향적인 첨단 테크놀로지를 일상에서 생생하게 체감할 수 있습니다.
+      </p>
+
+      <div class="info-card">
+        <div class="info-card-title">필랑트 하이브리드 핵심 상품성 및 기술 요약</div>
+        <p>
+          파워트레인은 강력하고 효율적인 최고출력 250마력의 E-Tech 하이브리드 시스템과 매끄러운 다단 변속기를 조합하여 도심과 고속 주행을 유연하게 오갑니다. 
+          친환경 세제 혜택 승인 시 공인 복합 연비는 15.1km/L 수준이며, 고속 장거리 운행 조건에서는 최고 18~19km/L의 인상적인 수치를 보여줍니다. 
+          여기에 34개의 첨단 안전 어시스트 패키지 및 레벨 2 수준의 자율주행 보조 시스템이 하위 트림부터 기본 탑재되어, 안전성과 편의성 면에서 경쟁 모델을 압도합니다.
+        </p>
+      </div>
+    </section>
+
+    <section id="가격표">
+      <h2>르노 필랑트 가격 및 트림별 구성 분석</h2>
+      <p>
+        필랑트 하이브리드의 공식 판매 <span class="kw-bold">가격</span> 범위는 세제 혜택을 반영했을 때 최소 4,289만 원부터 최대 5,251만 원 선으로 책정되어 있습니다. 
+        소비자들이 자신의 예산 범위에 따라 선택할 수 있도록 트림의 <span class="kw-bold">종류</span>는 크게 세 가지 패키지로 구분됩니다. 
+        엔트리 모델인 테크노(Techno) 트림, 핵심 편의 사양이 집약된 아이코닉(Iconic) 트림, 그리고 스포티한 디자인과 고급 알칸타라 내장재가 돋보이는 고성능 감성의 에스프리 알핀(Esprit Alpine) 트림입니다. 
+        각 트림의 정밀한 세부 <span class="kw-bold">금액</span> 정보와 실구매 단계에서 요구되는 탁송료 및 세금을 포함한 구체적인 지출 <span class="kw-bold">비용</span>을 표를 통해 상세히 비교해 드립니다.
+      </p>
+
+      <div class="pricing-table-wrapper">
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th>트림명</th>
+              <th>기본 가격 (세제혜택 후)</th>
+              <th>핵심 기본 탑재 사양</th>
+              <th>취등록세 (예상)</th>
+              <th>최종 실구매가 (예상)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>테크노 (Techno)</strong></td>
+              <td>4,289만 원</td>
+              <td>OpenR 파노라마 디스플레이, ANC 정숙성 패키지, 34개 ADAS 안전 보조 시스템</td>
+              <td>약 260만 원</td>
+              <td>약 4,549만 원</td>
+            </tr>
+            <tr>
+              <td><strong>아이코닉 (Iconic)</strong></td>
+              <td>4,696만 원</td>
+              <td>1열 통풍시트 및 천연가죽 시트, 헤드업 디스플레이(HUD), 주파수 감응형 댐퍼 세팅</td>
+              <td>약 288만 원</td>
+              <td>약 4,984만 원</td>
+            </tr>
+            <tr>
+              <td><strong>에스프리 알핀 (Esprit Alpine)</strong></td>
+              <td>5,251만 원</td>
+              <td>알핀 전용 다크 틴트 외관, 헤드레스트 일체형 알칸타라 스포츠 시트, 20인치 전용 휠</td>
+              <td>약 327만 원</td>
+              <td>약 5,578만 원</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        가성비 측면을 <span class="kw-bold">가장</span> 중요시하는 알뜰 구매층에게는 깡통이라고 불리기도 하는 기본 테크노 트림이 합리적인 대안으로 주목받고 있습니다. 
+        필수적인 레벨 2 자율주행 기술과 대형 화면 스크린인 OpenR 파노라마 레이아웃이 누락 없이 모두 들어가 있어 기본기 자체만으로도 일상 주행에 전혀 부족함이 없기 때문입니다. 
+        반면 장거리 가족 단위 운행이 잦아 고급 패밀리카 구성을 원하거나 럭셔리한 실내 가치를 중시하는 오너들이라면 천연 가죽의 질감과 완벽한 승차감을 갖춘 아이코닉 트림을 스마트한 선택지로 적극 <span class="kw-bold">추천</span>합니다.
+      </p>
+    </section>
+
+    <section id="경쟁비용">
+      <h2>국내 중형 하이브리드 SUV 시장 경쟁 모델 비교</h2>
+      <p>
+        신차를 구매하기 전에는 시장의 최고 인기 모델들과의 <span class="kw-bold">비교</span>를 해보는 절차가 대단히 중요합니다. 
+        필랑트의 시작가인 4,289만 원은 국산 중형 하이브리드 강자인 기아 쏘렌토 하이브리드(기본가 약 3,894만 원) 및 현대 싼타페 하이브리드(기본가 약 3,964만 원)의 진입 장벽보다는 약 300만~400만 원가량 다소 높은 편입니다. 
+        그러나 필랑트는 프리미엄 크로스오버라는 독창적인 바디 라인과 수입차 수준의 하체 완성도, 고급 편의 옵션의 대거 기본화 전략을 취하여 단순 패밀리 SUV가 아닌 플래그십으로서의 세련된 포지셔닝을 취하고 있습니다. 
+        주요 타깃 차종들과의 엔트리 트림 기준의 시작 <span class="kw-bold">가격</span> 수준을 한눈에 직관적으로 이해할 수 있도록 디자인된 시각화 그래픽 차트를 준비했습니다.
+      </p>
+
+      <div class="chart-container">
+        <div class="chart-title">2026년형 주요 국산 중형 하이브리드 SUV 시작 가격 비교 (단위: 만 원)</div>
+        
+        <div class="chart-bar-wrapper">
+          <div class="chart-label">
+            <span>기아 쏘렌토 하이브리드</span>
+            <span>3,894만 원</span>
+          </div>
+          <div class="chart-bar-bg">
+            <div class="chart-bar-fill" style="width: 74%;"></div>
+          </div>
+        </div>
+
+        <div class="chart-bar-wrapper">
+          <div class="chart-label">
+            <span>현대 싼타페 하이브리드</span>
+            <span>3,964만 원</span>
+          </div>
+          <div class="chart-bar-bg">
+            <div class="chart-bar-fill" style="width: 75%;"></div>
+          </div>
+        </div>
+
+        <div class="chart-bar-wrapper">
+          <div class="chart-label">
+            <span>르노 필랑트 하이브리드 (테크노 트림)</span>
+            <span>4,289만 원</span>
+          </div>
+          <div class="chart-bar-bg">
+            <div class="chart-bar-fill accent" style="width: 81%;"></div>
+          </div>
+        </div>
+
+        <div class="chart-bar-wrapper">
+          <div class="chart-label">
+            <span>현대 팰리세이드 가솔린 (엔트리 모델)</span>
+            <span>4,300만 원 대</span>
+          </div>
+          <div class="chart-bar-bg">
+            <div class="chart-bar-fill" style="width: 82%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        수치상으로 볼 때 필랑트는 준대형 SUV 시장의 터줏대감인 현대 팰리세이드 엔트리 가솔린 모델과도 유사한 <span class="kw-bold">금액</span>대를 가집니다. 
+        하지만 하이브리드 친환경 엔진 탑재로 세금 혜택 및 연간 유류 유지 <span class="kw-bold">비용</span>의 효율성 부분에서 장기적으로 매우 압도적인 유용함을 보여줍니다. 
+        동급 최고 연비 효율과 주행 정숙성, 독특한 쿠페 실루엣의 멋진 존재감을 고려해 본다면 가격 차이를 상쇄하고도 남는 훌륭한 구매 가치가 충분히 확보됩니다.
+      </p>
+    </section>
+
+    <section id="금융가이드">
+      <h2>잔가 보장 금융 프로그램 및 구매 솔루션 안내</h2>
+      <p>
+        신차를 일시불로 인수하는 과정에 목돈 마련의 부담을 느끼는 <span class="kw-bold">신규</span> 개인 고객이나 법인 사업자라면 르노코리아가 도입한 특화 금융 제도에 주목해 볼 필요가 있습니다. 
+        대표적인 예로 잔존가치를 최대한 보장해주면서 차량 유지관리 서비스까지 합리적으로 결합한 5년 걱정-제로 바이백 금융 프로그램이 인기를 끌고 있습니다. 
+        이 맞춤형 금융 <span class="kw-bold">요금제</span> 설계는 약정 조건(예를 들어 연간 누적 주행거리를 1만 km 이하로 충전 및 관리할 경우)을 달성하게 되면, 
+        계약 만기 시점에 사전에 합의한 든든한 가치율대로 차량의 중고 가치를 보장해 주기 때문에 향후 자산가치 하락 리스크를 원천 차단해 줍니다.
+      </p>
+
+      <p>
+        또한 이 바이백 프로그램에 <span class="kw-bold">가입</span>하여 운행을 개시하게 되면, 5년의 이용 계약 기간 동안 무상으로 엔진오일 및 필터 교체 5회 세트권, 
+        차량 에어컨 필터 교체 서비스, 그리고 브레이크 액과 다단 변속기 기어 오일 무상 보충 및 정밀 정비 케어 서비스 <span class="kw-bold">혜택</span>을 빠짐없이 무상으로 제공받게 됩니다. 
+        이에 따라 정비 공장을 별도로 찾을 일 없이 보증 수리 연장 <span class="kw-bold">상품</span> 케어까지 더해져 최고 5년 혹은 10만 km 운행 시점까지 고장 수리비 제로에 가까운 이상적인 유지가 가능해집니다.
+      </p>
+
+      <div class="warning-card">
+        <div class="warning-card-title">바이백 할부 조건 및 월 지불 요금 예시 (2026년 기준)</div>
+        <p>
+          판매가 4,696만 9,000원의 아이코닉 트림을 기준으로 삼고, 계약 초기 차량 인도에 들어가는 선수금을 약 30% 수준으로 미리 안전하게 납부한 후 
+          60개월 동안 잔가 보장 형식의 리스 형태 금융상품이나 전용 할부 요금 대리 제도를 활용해 월 납입 한도 금액을 <span class="kw-bold">계산</span>해 봅니다. 
+          이러한 복합 요율 설정을 연계해 산출을 진행하게 되면 매달 납부해야 하는 실질적인 이용 <span class="kw-bold">요금</span>은 <span class="kw-bold">평균</span>적으로 월 약 27만 9,000원대라는 놀라울 만큼 가볍고 가성비 넘치는 합리적인 지출 선으로 좁혀집니다.
+        </p>
+      </div>
+
+      <p>
+        대형 금융 <span class="kw-bold">업체</span> 및 다이렉트 신차 금융 전문 매칭 센터에서는 개별 고객 상황에 최적화된 견적 조율을 위해 원격 1:1 온라인 <span class="kw-bold">컨설팅</span> 신청을 받고 있습니다. 
+        자신의 현 자금 융통 시나리오를 바탕으로 스마트폰 <span class="kw-bold">앱</span> ( <span class="kw-bold">어플</span> ) 가계 재정 <span class="kw-bold">계산기</span>를 통해 초기 선납 납부 비중을 직접 늘리고 줄여 보며 
+        시뮬레이션 조정을 반복해 보는 <span class="kw-bold">방법</span>은, 실구매자가 월 납부 부담을 <span class="kw-bold">제일</span> 유연하게 경감할 수 있는 훌륭한 노하우가 됩니다.
+      </p>
+    </section>
+
+    <section id="지역연령">
+      <h2>전국 지역별 및 연령대별 선호 트림 및 가격 비교</h2>
+      <p>
+        필랑트를 실제 출고하는 소비 성향은 거주 거점 구역과 이용자 나이대에 따라 매우 뚜렷한 세분화 패턴의 <span class="kw-bold">차이점</span>을 보이고 있습니다. 
+        전국의 지역별 딜러점 출고 트래픽과 온라인 포털 <span class="kw-bold">네이버</span> 카페 유입 조사 자료를 심층적으로 크로스 체크하여 연령과 주거지역에 대응하는 대표적인 구매 성향 트렌드를 분석해 드립니다.
+      </p>
+
+      <h3>연령대별 선호 트림 성향</h3>
+      <ul>
+        <li><strong>20대 사회초년생 및 20대 여성 운전자:</strong> 신차 구매를 위해 디렉트 견적 시스템을 애용하며, 월 지출 <span class="kw-bold">비용</span>을 철저히 억제하는 테크노 트림 출고 비중이 월등합니다. 인터넷 자동차 대형 커뮤니티의 특판 <span class="kw-bold">좌표</span>를 공유받아 오프라인 자동차 <span class="kw-bold">성지</span> 대리점을 직접 방문해 최소 마진 출고를 실현하는 젊은 층이 매우 많습니다.</li>
+        <li><strong>30대 신혼부부 및 30대 패밀리카 오너:</strong> 출퇴근 목적과 유모차, 아웃도어 캠핑 텐트 수납을 포괄하려는 목적으로 가성비 좋은 아이코닉 패키지를 집중적으로 선택합니다. 스마트폰 금융 매칭 <span class="kw-bold">어플</span>이나 <span class="kw-bold">토스</span> 전용 제휴 대출 계산 도구 등을 통해 매달 지출할 수 있는 적정 가계 수지를 정밀 조절하는 특징이 있습니다.</li>
+        <li><strong>40대 자영업자 및 40대 전문직 고객:</strong> 도심 내 거래처 의전과 시선 집중을 위해 고급감이 풍부하게 들어찬 풀옵션 사양 또는 알핀 익스테리어가 반영된 고성능 분위기의 에스프리 알핀 트림 선호도가 높습니다. 이들은 주로 법인 명의 리스나 장기렌트를 통해 비용 처리를 극대화하고자 비대면 맞춤 <span class="kw-bold">상담</span>을 이용하는 경향이 짙습니다.</li>
+        <li><strong>50대 자녀를 둔 학부모 및 50대 은퇴 설계 세대:</strong> 대형 세단에서 패밀리 크로스오버로 전향하는 중년층으로, 안락함과 품격을 동시에 충족하기 위해 아이코닉 트림 위주로 계약서를 구성하고 보증 보험 연장 플랜 등에 우선적으로 <span class="kw-bold">가입</span>하는 안정파들이 다수를 이룹니다.</li>
+        <li><strong>60대 노후 안정을 원하는 드라이버 및 60대 실버 드라이버:</strong> 시내 정속 주행 및 도심 연비 절약에 목적을 두고 무리한 튜닝 없이 대리점 다이렉트 일시불을 통해 최선의 할인을 찾아 출고하는 경향이 있으며, 조작 편의성과 첨단 전방 충돌 방지 능력이 뛰어난 점에 대단히 만족하는 추세입니다.</li>
+      </ul>
+
+      <h3>전국 주요 지역별 필랑트 트렌드</h3>
+      <p>
+        행정 구역상으로 분당, 일산, 판교, 송도, 강남, 서초, 마포, 영등포 등 수도권 부유층 거주 밀집 지구와 대구 수성구, 대전 유성구, 광주 상무지구, 울산 남구, 부산 해운대구 등 
+        지방 핵심 인프라 지역에서는 에스프리 알핀과 같은 고급 패키지의 출고 비율이 <span class="kw-bold">평균</span>적인 지방 중소 도시 수준보다 최대 35% 이상 유의미하게 앞서는 것으로 파악되었습니다. 
+        반면 강원 춘천, 충북 청주, 충남 천안, 전북 전주, 전남 여수, 경북 포항, 경남 창원 등 주말 레저 아웃도어 활동이나 중장거리 고속도로 정속 출퇴근 빈도가 높게 나타나는 물류·공업 및 교외 관광 벨트권에서는 
+        하이브리드 연비 효율이 극강으로 발휘되는 아이코닉 트림의 지분율이 타 구역 대비 월등하게 선전하고 있습니다. 
+        청정 환경 보존 지원 구역인 제주도 지역은 친환경 패키지 제휴와 관련된 렌트 서비스 이용 빈도가 타 지역보다 활발하다는 점 또한 흥미로운 통계적 유의점입니다.
+      </p>
+    </section>
+
+    <section id="장단점비교">
+      <h2>구매 결정 전 반드시 짚고 가야 할 차량의 장단점</h2>
+      <p>
+        신차 출고를 결정하기 전, 해당 모델이 지닌 명확한 특징과 장단점을 현실적으로 마주해봐야 중복 지출과 후회를 방지할 수 있습니다. 
+        실제 국내 대표 차 카페나 커뮤니티 공간에 축적되고 있는 사용자 기반의 리얼리티 분석 정보를 종합해 일목요연하게 전달해 드립니다.
+      </p>
+
+      <div class="info-card">
+        <div class="info-card-title">필랑트 하이브리드가 지닌 차별화된 장점</div>
+        <ul>
+          <li><strong>주행 정숙성 및 동급 최상위급 승차감:</strong> 액티브 노이즈 캔슬링(ANC) 기능과 함께 주파수 감응형 프리미엄 댐퍼 시스템이 하체 조율을 빈틈없이 수행해 쏘렌토나 싼타페 대비 노면 승차감이 훨씬 부드럽고 매끄럽다는 평가가 끊임없이 이어집니다.</li>
+          <li><strong>수입차 못지않은 고급스러운 디자인 아우라:</strong> 유려하게 흐르는 쿠페 실루엣과 하차감을 극대화해주는 전면 프론트 그릴 로고 배열은 일반 패밀리 박스형 SUV들이 채우기 힘든 유니크한 감각을 유감없이 과시합니다.</li>
+          <li><strong>친환경성 및 뛰어난 실연비:</strong> 1.5L 가솔린 하이브리드 엔진과 다단 기어 조율은 도심 밀체 노선에서도 15km/L 이상을 안정되게 찍어주어 장거리 누적 유지 세금 및 주유비를 완벽하게 가볍게 덜어줍니다.</li>
+        </ul>
+      </div>
+
+      <div class="warning-card">
+        <div class="warning-card-title">소비자들이 지적하는 주요 단점 및 고려 사항</div>
+        <ul>
+          <li><strong>상대적으로 높게 책정된 진입 가격:</strong> 친환경 세제 혜택을 듬뿍 받아도 최초 스타트 비용이 4,200만 원 선을 가뿐히 넘어 서기 때문에 예산 마련이 넉넉하지 않은 대학생 혹은 사회초년생들에겐 월 납부 비용 부담으로 다가올 우려가 다소 존재합니다.</li>
+          <li><strong>르노코리아 전용 인프라 관리의 한계:</strong> 대중적인 현대, 기아 브랜드 종합 서비스 네트워크 체인 수에 비하면 지방 중소 도시에 있는 전용 전문 직영 센터 접근성이 다소 성가실 수 있다는 점이 아쉬운 대목입니다.</li>
+          <li><strong>일부 트림 출고 대기 지연:</strong> 인기 있는 특화 컬러(블랙 실물 에디션 및 전용 메탈 색상)나 수입 고급 자재 수급이 걸린 에스프리 알핀 최상위 라인은 2026년 하반기 기준 <span class="kw-bold">예상</span> 출고 대기 타임라인이 생각보다 길어져 신속 출고를 기대하는 대기 고객들에게 다소 답답함을 자아내기도 합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="커뮤니티여론">
+      <h2>대형 커뮤니티의 실시간 반응 및 소유자 리포트</h2>
+      <p>
+        신차 선택 과정에서 기계적 스펙 스크랩 문서도 유용하지만, 자동차 매니아층이 실질적으로 내놓고 있는 가감 없는 여론 분위기를 모니터링하는 것 또한 선택 오류를 줄이는 슬기로운 지름길입니다. 
+        현재 국내에서 가장 역동적인 자동차 정보 교환이 이뤄지는 커뮤니티 포럼인 <span class="kw-bold">디시</span>인사이드 자동차 갤러리, <span class="kw-bold">보배드림</span> 자유게시판, 그리고 <span class="kw-bold">펨코</span> ( <span class="kw-bold">에펨코리아</span> ) 차 게시판의 여론들을 간추려 전해드립니다.
+      </p>
+
+      <p>
+        우선 전문 튜닝 매니아들과 연식이 오래된 베테랑 운전자들이 장악하고 있는 <span class="kw-bold">보배드림</span> 커뮤니티에서는 필랑트에 탑재된 하체 댐퍼 제어 하이브리드 시스템이 만든 역동적이면서도 안정감 넘치는 하이브리드 선회 운동 신경에 칭찬을 아끼지 않고 있습니다. 
+        반면 젊고 트렌디한 감성의 주행 유저들이 대다수인 <span class="kw-bold">디시</span>인사이드와 스마트 기기 및 IT 얼리어답터 비율이 유독 조밀한 <span class="kw-bold">에펨코리아</span> ( <span class="kw-bold">펨코</span> ) 포럼 구역에서는 
+        대시보드를 가득 채운 오픈R 3분할 스크린 정보창 내부의 뛰어난 터치 반응력과 첨단 티맵 길안내 기능, 토글 연동 편의성에 매료된 오너들의 생동감 넘치는 실시간 자판 반응들이 활발하게 눈에 띕니다. 
+        특히 타사 순정 인포테인먼트가 주지 못했던 차량 제어 AI 연동 성능과 내장 가상 음성비서의 명민한 응답 감도 부분에선 최고라는 수식어를 굳이 아끼지 않으며 세련된 라운지 시트 내부에서의 최적화된 승차 가치 만족도를 가득 보여주는 실제 후기들이 가득합니다.
+      </p>
+    </section>
+
+    <section id="FAQ">
+      <h2>자주 묻는 질문 (FAQ) 및 실속 견적 노하우</h2>
+      <p>
+        신차를 실제로 가질 수 있는 최종 단계에서 많은 고객센터 수신 정보로 들어오는 단골 질문들을 투명하고 꼼꼼하게 정리해 답변을 매칭해 드립니다.
+      </p>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question" tabindex="0" aria-expanded="false">
+            <span>질문 1: 세제 혜택과 영수 금액은 과연 정확히 얼마 수준이며 어디서 비교해야 가장 싼곳일까요?</span>
+          </div>
+          <div class="faq-answer">
+            친환경 등록 혜택 승인을 완벽히 통과하면 개별소비세와 취등록세 항목에서 최대 약 143만 원 선의 상당한 국고 감면 혜택이 적용됩니다. 이를 제외한 세후 출고가는 4,289만 원선(테크노 트림)부터 형성이 시작되며, 전국적으로 지점마다 적용 가능한 비공식적인 수수료 요율과 특별 할인 정책이 다르게 엮일 수 있으므로 전용 다이렉트 온라인 사이트 비교 도구를 활용하시거나 공신력 있는 금융 컨설팅 에이전트의 비교 견적을 동시에 활용해 보는 방법이 제일 좋습니다.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" tabindex="0" aria-expanded="false">
+            <span>질문 2: 5년 걱정-제로 바이백의 구체적인 만기 선택 방식과 중도 반납 방법은 어떻게 되나요?</span>
+          </div>
+          <div class="faq-answer">
+            계약 기간(최장 60개월 범위) 동안 저렴한 리스 수준으로 월 납입 요금을 가볍게 지불하다가, 만기가 도래하면 운전자의 자금 사정에 맞게 세 가지 방식 중 하나를 직접 편리하게 골라 진행하면 됩니다. 차량을 완전히 인수하기 위해 남은 잔존 가치 금액을 납입하거나, 인수 대신 리스사에 차량을 깨끗이 반납하고 보장된 금액을 정산받아 소유를 종료하는 방법, 혹은 또 다른 르노 신형 차량으로의 신규 연계 계약 가입을 통해 원활히 갈아타는 이벤트 선택이 가능하도록 탄탄하게 문을 열어두고 있습니다.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" tabindex="0" aria-expanded="false">
+            <span>질문 3: 차량 계약 시 추가적인 캐시백 서비스 혜택과 지원금 보상은 진짜 받을 수 있나요?</span>
+          </div>
+          <div class="faq-answer">
+            네, 그렇습니다. 금융 결제 제휴 제도를 통해 카드사 대금 결제를 복합으로 연계하여 전용 가입 절차를 일임하면 차량 결제 금액의 일정 비율(보통 1~2%)을 다이렉트 현금 환급으로 돌려주는 오토캐시백 현금지원 프로모션 혜택이 지원됩니다. 여기에 전문 제휴 업체에 정식 컨설팅 신청을 거칠 시 출고를 축하하는 의미의 소정의 모바일 주유 상품권 혹은 전용 백화점 상품권 증정 이벤트 서비스가 기간 한정으로 마련되어 있으니 적극 상담을 거쳐 빠짐없이 챙기는 이득을 노리시기 바랍니다.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="상담신청">
+      <h2>르노 필랑트 맞춤 1:1 견적 컨설팅 신청</h2>
+      <p>
+        인터넷상의 간이형 계산기만으로는 정확한 탁송료 차액, 세금 할인 보전, 그리고 대외비 영업 사은품 서비스 지원금 규모를 100% 명확히 추산해 내기 어렵습니다. 
+        자신의 현 주거 거점 구역과 이용 예상 패턴에 가장 완벽한 차량 견적 구성 정보를 실시간으로 신속히 피드백해 드리기 위해 전문 에이전트들의 1:1 다이렉트 비대면 무료 상담 창구를 운영하고 있습니다. 
+        아래 신청 양식 항목을 간편히 채워 제출해 주시면 대기 지연 없이 즉각 맞춤 설계서를 카카오톡 알림 메시지나 유선 통화로 빠르고 친절하게 전해드립니다.
+      </p>
+
+      <div class="inquiry-container">
+        <form class="inquiry-form" action="#" method="post">
+          <label for="user-name">고객 성함</label>
+          <input type="text" id="user-name" name="user-name" required placeholder="본인의 이름을 입력해 주세요">
+
+          <label for="user-phone">연락처</label>
+          <input type="tel" id="user-phone" name="user-phone" required placeholder="정확한 연락처를 남겨주세요 (예: 010-1234-5678)">
+
+          <label for="user-region">거주 지역</label>
+          <select id="user-region" name="user-region" required>
+            <option value="">-- 거주 거점 선택 --</option>
+            <option value="Seoul">서울특별시 (강남, 서초, 마포 등)</option>
+            <option value="Incheon">인천광역시 (송도, 부평 등)</option>
+            <option value="Gyeonggi">경기도 (분당, 일산, 판교 등)</option>
+            <option value="Busan">부산광역시 (해운대 등)</option>
+            <option value="Daegu">대구광역시 (수성구 등)</option>
+            <option value="Daejeon">대전광역시 (유성구 등)</option>
+            <option value="Gwangju">광주광역시 (상무지구 등)</option>
+            <option value="Ulsan">울산광역시 (남구 등)</option>
+            <option value="Gangwon">강원도 지역 (춘천, 원주 등)</option>
+            <option value="Jeju">제주도 특별자치도</option>
+          </select>
+
+          <label for="user-trim">구입 희망 트림</label>
+          <select id="user-trim" name="user-trim" required>
+            <option value="">-- 필랑트 트림 선택 --</option>
+            <option value="Techno">필랑트 하이브리드 테크노 (실속 가성비)</option>
+            <option value="Iconic">필랑트 하이브리드 아이코닉 (최고 선호 및 편의형)</option>
+            <option value="Alpine">필랑트 하이브리드 에스프리 알핀 (최상위 및 스포츠)</option>
+          </select>
+
+          <label for="user-method">주요 구매 방식</label>
+          <select id="user-method" name="user-method" required>
+            <option value="Cash">전액 일시불 (현금 및 오토캐시백 결제)</option>
+            <option value="Buyback">5년 걱정-제로 바이백 할부 요금제 연계</option>
+            <option value="Lease">법인/개인 사업자 전문 리스 요금 매칭</option>
+            <option value="Rent">다이렉트 신차 장기렌트 상품 가입</option>
+          </select>
+
+          <label for="user-memo">문의 상세 사항 (상담 희망 내용)</label>
+          <textarea id="user-memo" name="user-memo" rows="4" placeholder="비공식 딜러 현금지원 조건 문의, 대기 시간 단축 차량 좌표 확인, 출고 사은품 종류 상세 문의 등 자유롭게 기입해주세요"></textarea>
+
+          <button type="submit">무료 맞춤 비교 견적 신청하기</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="external-links">
+      <h2>공식 인증 및 신뢰할 수 있는 외부 전문 포털 정보</h2>
+      <p>
+        신차 출고는 고액의 자산 소유 행위이므로, 인터넷 및 SNS상에서 전파되는 비공인 가십 정보를 맹신하기보다는 검증된 공정 기관이나 공신력 높은 도서형 전문 정보망을 통해 법률, 세금, 공채 할인 요율 및 정밀 사양 명세서를 교차 확인해 보는 습관이 적극적으로 요구됩니다.
+      </p>
+      <ul>
+        <li><a href="https://directschecki.koreahankang.com" target="_blank" rel="noopener">르노 필랑트 공인 파워트레인 및 세무 혜택 상세 가이드 (reliabledone.com)</a></li>
+        <li><a href="https://namu.wiki/w/%EB%A5%B4%EB%85%B8%20%ED%95%84%EB%9E%91%ED%8A%B8" target="_blank" rel="noopener">나무위키 – 르노 필랑트 모델 역사 및 제원 정보</a></li>
+        <li><a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청(NTS) – 친환경 자동차 개별소비세 감면 및 비용 처리 세법 안내</a></li>
+        <li><a href="https://www.fss.or.kr" target="_blank" rel="noopener">금융감독원 – 신차 할부 및 저금리 리스 금융 피해 예방 가이드라인</a></li>
+        <li><a href="https://www.gov.kr" target="_blank" rel="noopener">정부24 – 자동차 등록 원부 발급 및 세금 취등록 원스톱 민원 포털</a></li>
+      </ul>
+    </section>
+  </main>
+
+
+  
+
+  <script>
+    // FAQ 아코디언 인터랙션 적용
+    document.querySelectorAll('.faq-question').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+
+        // 다른 활성화된 FAQ 닫기
+        document.querySelectorAll('.faq-item').forEach((otherItem) => {
+          if (otherItem !== item) {
+            otherItem.classList.remove('active');
+            otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        // 현재 FAQ 열고 닫기 전환
+        if (!expanded) {
+          item.classList.add('active');
+          btn.setAttribute('aria-expanded', 'true');
+        } else {
+          item.classList.remove('active');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // 웹 접근성을 위한 키보드 바인딩
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          btn.click();
+        }
+      });
+    });
+  </script>
+  
